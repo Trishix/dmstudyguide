@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discrete Mathematics — Complete Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0e0c;
+  --bg2: #181714;
+  --bg3: #211f1b;
+  --border: #2e2b25;
+  --accent: #c9a84c;
+  --accent2: #7ecfb3;
+  --accent3: #e8765a;
+  --accent4: #8fb8e8;
+  --accent5: #c47ec4;
+  --text: #e8e2d6;
+  --text2: #a09890;
+  --text3: #6a6258;
+  --serif: 'Playfair Display', Georgia, serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --body: 'Lora', Georgia, serif;
+  --radius: 8px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.8;
+  min-height: 100vh;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  position: fixed;
+  left: 0; top: 0;
+  width: 280px;
+  height: 100vh;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.sidebar-brand {
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-brand h1 {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.sidebar-brand p {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 4px;
+  font-family: var(--mono);
+}
+
+.nav-chapter { margin-top: 4px; }
+
+.nav-ch-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text3);
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.2s;
+}
+.nav-ch-title:hover { color: var(--text2); }
+.nav-ch-num {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.nav-topics { display: flex; flex-direction: column; }
+.nav-topic {
+  padding: 7px 20px 7px 46px;
+  font-size: 12px;
+  color: var(--text2);
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+  transition: all 0.15s;
+  border-left: 2px solid transparent;
+  line-height: 1.4;
+}
+.nav-topic:hover {
+  color: var(--text);
+  background: var(--bg3);
+}
+.nav-topic.active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  background: rgba(201,168,76,0.06);
+}
+
+/* ── MAIN ── */
+.main {
+  margin-left: 280px;
+  padding: 0;
+}
+
+/* ── HERO ── */
+.hero {
+  padding: 80px 64px 64px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+.hero-sub {
+  font-size: 16px;
+  color: var(--text2);
+  max-width: 600px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tag {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 11px;
+  font-family: var(--mono);
+  color: var(--text3);
+}
+
+/* ── CHAPTER ── */
+.chapter {
+  padding: 0 64px 80px;
+  border-bottom: 1px solid var(--border);
+}
+.chapter-header {
+  padding: 56px 0 32px;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+.chapter-num-badge {
+  flex-shrink: 0;
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.chapter-title-block h2 {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+.chapter-title-block p {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--text3);
+  font-family: var(--mono);
+}
+
+/* ── SECTION ── */
+.section { margin-bottom: 56px; }
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.section-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+  flex-shrink: 0;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ── CONTENT ── */
+.prose p {
+  margin-bottom: 16px;
+  color: var(--text2);
+  font-size: 15.5px;
+}
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { color: var(--text); font-weight: 600; }
+.prose em { color: var(--accent); font-style: italic; }
+
+/* Definition box */
+.def-box {
+  background: var(--bg3);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+.def-box .def-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.def-box .def-text {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* Theorem box */
+.theorem-box {
+  background: rgba(126,207,179,0.05);
+  border: 1px solid rgba(126,207,179,0.2);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+.theorem-box .thm-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin-bottom: 6px;
+}
+.theorem-box .thm-text {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* Example box */
+.example-box {
+  background: rgba(143,184,232,0.05);
+  border: 1px solid rgba(143,184,232,0.18);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+.example-box .ex-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent4);
+  margin-bottom: 6px;
+}
+
+/* Warning / note box */
+.note-box {
+  background: rgba(232,118,90,0.06);
+  border: 1px solid rgba(232,118,90,0.2);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+.note-box .note-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent3);
+  margin-bottom: 6px;
+}
+
+/* Math formula */
+.math {
+  font-family: var(--mono);
+  font-size: 14px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  color: var(--accent2);
+}
+.math-block {
+  font-family: var(--mono);
+  font-size: 14px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin: 16px 0;
+  color: var(--accent2);
+  overflow-x: auto;
+  line-height: 2;
+  white-space: pre;
+}
+
+/* Truth table */
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+th {
+  background: var(--bg3);
+  color: var(--accent);
+  padding: 10px 16px;
+  text-align: center;
+  border: 1px solid var(--border);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+td {
+  padding: 8px 16px;
+  text-align: center;
+  border: 1px solid var(--border);
+  color: var(--text2);
+}
+tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+.t-true { color: var(--accent2); }
+.t-false { color: var(--accent3); }
+
+/* Proof steps */
+.proof-steps { margin: 20px 0; }
+.proof-step {
+  display: flex;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+.proof-step:last-child { border-bottom: none; }
+.step-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  min-width: 28px;
+  margin-top: 2px;
+}
+.step-stmt {
+  flex: 1;
+  font-size: 14px;
+  font-family: var(--mono);
+  color: var(--text);
+}
+.step-reason {
+  font-size: 12px;
+  color: var(--text3);
+  font-style: italic;
+  min-width: 180px;
+  text-align: right;
+  font-family: var(--body);
+}
+
+/* Lists */
+.styled-list {
+  list-style: none;
+  margin: 16px 0;
+}
+.styled-list li {
+  padding: 6px 0 6px 20px;
+  position: relative;
+  font-size: 15px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+.styled-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 12px;
+  top: 8px;
+}
+
+/* Gate diagram */
+.gate-demo {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+.gate-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.gate-sym {
+  font-family: var(--mono);
+  font-size: 20px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Interactive truth table builder */
+.interactive-widget {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 24px 0;
+}
+.widget-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.ctrl-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  align-items: center;
+}
+.ctrl-btn {
+  padding: 6px 14px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--text2);
+  font-family: var(--mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.ctrl-btn:hover, .ctrl-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(201,168,76,0.08);
+}
+.ctrl-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+}
+
+/* Divider */
+.ch-divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
+  margin: 0 64px 0 0;
+  opacity: 0.3;
+}
+
+/* Scroll progress */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 280px;
+  height: 2px;
+  background: var(--accent);
+  z-index: 200;
+  transition: width 0.1s;
+}
+
+/* Mobile */
+@media (max-width: 860px) {
+  .sidebar { width: 100%; height: auto; position: relative; }
+  .main { margin-left: 0; }
+  .chapter, .hero { padding-left: 24px; padding-right: 24px; }
+  .progress-bar { left: 0; }
+}
+
+/* Highlight */
+mark {
+  background: rgba(201,168,76,0.2);
+  color: var(--accent);
+  border-radius: 2px;
+  padding: 0 3px;
+}
+code {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent4);
+  background: rgba(143,184,232,0.08);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 16px 0;
+}
+@media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+.accent-c1 { background:rgba(201,168,76,0.08); border-color:rgba(201,168,76,0.25); }
+.accent-c2 { background:rgba(126,207,179,0.08); border-color:rgba(126,207,179,0.25); }
+.accent-c3 { background:rgba(232,118,90,0.08); border-color:rgba(232,118,90,0.25); }
+.accent-c4 { background:rgba(143,184,232,0.08); border-color:rgba(143,184,232,0.25); }
+.accent-c5 { background:rgba(196,126,196,0.08); border-color:rgba(196,126,196,0.25); }
+
+.small-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.small-card h4 {
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.small-card p {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="prog"></div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-brand">
+    <h1>Discrete Mathematics</h1>
+    <p>Based on Rosen, 7th Edition</p>
+  </div>
+
+  <div class="nav-chapter">
+    <div class="nav-ch-title">
+      <span class="nav-ch-num" style="background:rgba(201,168,76,0.15);color:var(--accent)">1</span>
+      Logic & Applications
+    </div>
+    <div class="nav-topics">
+      <a href="#s11" class="nav-topic">1.1 Propositional Logic</a>
+      <a href="#s12" class="nav-topic">1.2 Predicate Logic & Quantifiers</a>
+      <a href="#s13" class="nav-topic">1.3 Boolean Algebra</a>
+    </div>
+  </div>
+
+  <div class="nav-chapter">
+    <div class="nav-ch-title">
+      <span class="nav-ch-num" style="background:rgba(126,207,179,0.15);color:var(--accent2)">2</span>
+      Proofs
+    </div>
+    <div class="nav-topics">
+      <a href="#s21" class="nav-topic">2.1 Definition & Axiomatic Systems</a>
+      <a href="#s22" class="nav-topic">2.2 Rules of Inference</a>
+      <a href="#s23" class="nav-topic">2.3 Types of Proofs</a>
+      <a href="#s24" class="nav-topic">2.4 Program Correctness</a>
+    </div>
+  </div>
+
+  <div class="nav-chapter">
+    <div class="nav-ch-title">
+      <span class="nav-ch-num" style="background:rgba(232,118,90,0.15);color:var(--accent3)">3</span>
+      Set Theory
+    </div>
+    <div class="nav-topics">
+      <a href="#s31" class="nav-topic">3.1 Russell's Paradox</a>
+      <a href="#s32" class="nav-topic">3.2 Countability</a>
+      <a href="#s33" class="nav-topic">3.3 Uncountability</a>
+      <a href="#s34" class="nav-topic">3.4 Computability Applications</a>
+    </div>
+  </div>
+
+  <div class="nav-chapter">
+    <div class="nav-ch-title">
+      <span class="nav-ch-num" style="background:rgba(143,184,232,0.15);color:var(--accent4)">4</span>
+      Abstract Algebra
+    </div>
+    <div class="nav-topics">
+      <a href="#s41" class="nav-topic">4.1 Group Theory Axioms</a>
+      <a href="#s42" class="nav-topic">4.2 Addition Modulo Groups</a>
+      <a href="#s43" class="nav-topic">4.3 Multiplication Modulo Groups</a>
+      <a href="#s44" class="nav-topic">4.4 Other Important Groups</a>
+      <a href="#s45" class="nav-topic">4.5 Order of Elements & Groups</a>
+      <a href="#s46" class="nav-topic">4.6 Cyclic Groups</a>
+      <a href="#s47" class="nav-topic">4.7 Lagrange's Theorem</a>
+      <a href="#s48" class="nav-topic">4.8 Ring Theory Axioms</a>
+      <a href="#s49" class="nav-topic">4.9 Polynomial Rings</a>
+      <a href="#s410" class="nav-topic">4.10 Fields</a>
+      <a href="#s411" class="nav-topic">4.11 Primitive Elements</a>
+      <a href="#s412" class="nav-topic">4.12 Cryptography Applications</a>
+    </div>
+  </div>
+
+  <div class="nav-chapter">
+    <div class="nav-ch-title">
+      <span class="nav-ch-num" style="background:rgba(196,126,196,0.15);color:var(--accent5)">5</span>
+      Advanced Counting
+    </div>
+    <div class="nav-topics">
+      <a href="#s51" class="nav-topic">5.1 Recurrence (Recursive Algorithms)</a>
+      <a href="#s52" class="nav-topic">5.2 Recurrence (Divide & Conquer)</a>
+      <a href="#s53" class="nav-topic">5.3 Master's Theorem</a>
+      <a href="#s54" class="nav-topic">5.4 Generating Functions</a>
+      <a href="#s55" class="nav-topic">5.5 Generating Functions in Counting</a>
+      <a href="#s56" class="nav-topic">5.6 Generating Functions in Recurrences</a>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Complete Course Notes</p>
+  <h1>Discrete <em>Mathematics</em><br>& Its Applications</h1>
+  <p class="hero-sub">A rigorous, detailed journey through logic, proofs, set theory, abstract algebra, and advanced counting — based on Kenneth H. Rosen's definitive textbook.</p>
+  <div class="hero-tags">
+    <span class="tag">Logic</span>
+    <span class="tag">Proofs</span>
+    <span class="tag">Set Theory</span>
+    <span class="tag">Abstract Algebra</span>
+    <span class="tag">Counting</span>
+    <span class="tag">Cryptography</span>
+    <span class="tag">Computability</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     CHAPTER 1 — LOGIC
+═══════════════════════════════════════════════════════ -->
+<article class="chapter" id="ch1">
+  <div class="chapter-header">
+    <div class="chapter-num-badge" style="background:rgba(201,168,76,0.12);color:var(--accent)">1</div>
+    <div class="chapter-title-block">
+      <h2>Logic and Its Applications</h2>
+      <p>Ch. 1 — Rosen</p>
+    </div>
+  </div>
+
+  <!-- 1.1 -->
+  <section class="section" id="s11">
+    <div class="section-header">
+      <span class="section-num">§1.1</span>
+      <h3 class="section-title">Propositional Logic</h3>
+    </div>
+
+    <div class="prose">
+      <p>Propositional logic is the foundation of all mathematical reasoning. It deals with <strong>propositions</strong> — declarative statements that are either true or false, never both.</p>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Definition — Proposition</div>
+      <div class="def-text">A <strong>proposition</strong> is a declarative sentence that is either <em>true (T)</em> or <em>false (F)</em>, but not both. This binary value is called the <strong>truth value</strong> of the proposition.</div>
+    </div>
+
+    <div class="prose">
+      <p><strong>Examples of propositions:</strong> "2 + 2 = 4" (True), "Paris is the capital of Germany" (False), "There are infinitely many prime numbers" (True).</p>
+      <p><strong>Non-propositions:</strong> "What time is it?" (question), "x + 1 = 5" (depends on x), "Read this!" (command).</p>
+    </div>
+
+    <div class="prose"><p><strong>Logical Connectives</strong> allow us to build compound propositions from atomic ones. Let <em>p</em> and <em>q</em> be propositions:</p></div>
+
+    <div class="two-col">
+      <div class="small-card accent-c1">
+        <h4>Negation ¬p (NOT)</h4>
+        <p>The negation of p has the opposite truth value. If p = "It is raining", ¬p = "It is not raining".</p>
+      </div>
+      <div class="small-card accent-c2">
+        <h4>Conjunction p ∧ q (AND)</h4>
+        <p>True only when both p and q are true. "It is raining AND cold" — both conditions must hold.</p>
+      </div>
+      <div class="small-card accent-c4">
+        <h4>Disjunction p ∨ q (OR)</h4>
+        <p>True when at least one of p or q is true. Inclusive or — allows both to be true simultaneously.</p>
+      </div>
+      <div class="small-card accent-c3">
+        <h4>Exclusive OR p ⊕ q (XOR)</h4>
+        <p>True when exactly one of p or q is true. If both are true or both false, XOR is false.</p>
+      </div>
+      <div class="small-card accent-c5">
+        <h4>Implication p → q (IF-THEN)</h4>
+        <p>False only when p is true and q is false. "If it rains, then the ground is wet." The hypothesis is p; conclusion is q.</p>
+      </div>
+      <div class="small-card" style="border-color:var(--border)">
+        <h4>Biconditional p ↔ q (IFF)</h4>
+        <p>True when p and q have the same truth value. "p if and only if q." Equivalent to (p→q) ∧ (q→p).</p>
+      </div>
+    </div>
+
+    <div class="prose"><p><strong>Truth Tables</strong> systematically list all possible truth-value combinations for a compound proposition:</p></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>p</th><th>q</th><th>¬p</th><th>p ∧ q</th><th>p ∨ q</th><th>p ⊕ q</th><th>p → q</th><th>p ↔ q</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="t-true">T</td><td class="t-true">T</td><td class="t-false">F</td><td class="t-true">T</td><td class="t-true">T</td><td class="t-false">F</td><td class="t-true">T</td><td class="t-true">T</td></tr>
+          <tr><td class="t-true">T</td><td class="t-false">F</td><td class="t-false">F</td><td class="t-false">F</td><td class="t-true">T</td><td class="t-true">T</td><td class="t-false">F</td><td class="t-false">F</td></tr>
+          <tr><td class="t-false">F</td><td class="t-true">T</td><td class="t-true">T</td><td class="t-false">F</td><td class="t-true">T</td><td class="t-true">T</td><td class="t-true">T</td><td class="t-false">F</td></tr>
+          <tr><td class="t-false">F</td><td class="t-false">F</td><td class="t-true">T</td><td class="t-false">F</td><td class="t-false">F</td><td class="t-false">F</td><td class="t-true">T</td><td class="t-true">T</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-box">
+      <div class="note-label">Key Insight — Implication</div>
+      <div class="def-text" style="color:var(--text)">The implication p → q is <strong>vacuously true</strong> when p is false. This is counter-intuitive but essential: "If 1 = 2 then pigs can fly" is a true statement because the hypothesis is false. The implication only fails when the hypothesis is true and the conclusion is false.</div>
+    </div>
+
+    <div class="prose">
+      <p><strong>Related Conditionals:</strong> From p → q we can form three related statements:</p>
+    </div>
+    <ul class="styled-list">
+      <li><strong>Converse:</strong> q → p &nbsp;(not logically equivalent to p → q)</li>
+      <li><strong>Inverse:</strong> ¬p → ¬q &nbsp;(not logically equivalent to p → q)</li>
+      <li><strong>Contrapositive:</strong> ¬q → ¬p &nbsp;(logically equivalent to p → q — very useful in proofs!)</li>
+    </ul>
+
+    <div class="def-box">
+      <div class="def-label">Definition — Tautology & Contradiction</div>
+      <div class="def-text">A <strong>tautology</strong> is a compound proposition that is always true regardless of the truth values of its components. E.g., p ∨ ¬p.<br><br>A <strong>contradiction</strong> is always false. E.g., p ∧ ¬p.<br><br>A <strong>contingency</strong> is neither — its truth value depends on the variables.</div>
+    </div>
+
+    <div class="prose"><p><strong>Logical Equivalences</strong> — Two propositions are logically equivalent (p ≡ q) if they have identical truth tables. Key equivalences:</p></div>
+
+    <div class="math-block">De Morgan's Laws:
+  ¬(p ∧ q)  ≡  ¬p ∨ ¬q
+  ¬(p ∨ q)  ≡  ¬p ∧ ¬q
+
+Distributive:
+  p ∧ (q ∨ r)  ≡  (p ∧ q) ∨ (p ∧ r)
+  p ∨ (q ∧ r)  ≡  (p ∨ q) ∧ (p ∨ r)
+
+Absorption:
+  p ∨ (p ∧ q)  ≡  p
+  p ∧ (p ∨ q)  ≡  p
+
+Implication:
+  p → q  ≡  ¬p ∨ q</div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — Verifying De Morgan's Law</div>
+      <div class="def-text" style="color:var(--text)">Show ¬(p ∧ q) ≡ ¬p ∨ ¬q by truth table:<br><br>
+      p=T,q=T: ¬(T∧T) = F &nbsp;|&nbsp; ¬T∨¬T = F∨F = F ✓<br>
+      p=T,q=F: ¬(T∧F) = T &nbsp;|&nbsp; F∨T = T ✓<br>
+      p=F,q=T: ¬(F∧T) = T &nbsp;|&nbsp; T∨F = T ✓<br>
+      p=F,q=F: ¬(F∧F) = T &nbsp;|&nbsp; T∨T = T ✓<br><br>
+      Both columns are identical — they are logically equivalent.</div>
+    </div>
+  </section>
+
+  <!-- 1.2 -->
+  <section class="section" id="s12">
+    <div class="section-header">
+      <span class="section-num">§1.2</span>
+      <h3 class="section-title">Predicate Logic & Quantifiers</h3>
+    </div>
+
+    <div class="prose">
+      <p>Propositional logic cannot express statements like "All students are intelligent" or "There exists a number greater than 100." Predicate logic extends propositional logic with <strong>predicates</strong> and <strong>quantifiers</strong>.</p>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Definition — Predicate</div>
+      <div class="def-text">A <strong>predicate</strong> (propositional function) P(x) is a statement involving variable x that becomes a proposition when x is assigned a specific value. The variable x ranges over a <strong>domain of discourse</strong> (or universe of discourse).</div>
+    </div>
+
+    <div class="prose">
+      <p>Example: P(x) = "x is greater than 3". Then P(4) is true, P(2) is false. With multiple variables: Q(x,y) = "x + y = 10".</p>
+    </div>
+
+    <div class="two-col">
+      <div class="def-box" style="margin:0">
+        <div class="def-label">Universal Quantifier ∀</div>
+        <div class="def-text"><strong>∀x P(x)</strong> means "For all x in the domain, P(x) is true." It is false if there exists even one <em>counterexample</em> — one x for which P(x) is false.</div>
+      </div>
+      <div class="theorem-box" style="margin:0">
+        <div class="thm-label">Existential Quantifier ∃</div>
+        <div class="thm-text"><strong>∃x P(x)</strong> means "There exists at least one x in the domain for which P(x) is true." It is false only if P(x) is false for every x in the domain.</div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p><strong>Uniqueness Quantifier:</strong> <code>∃!x P(x)</code> means "There exists a unique x such that P(x) is true." This can be written as: ∃x (P(x) ∧ ∀y (P(y) → y = x)).</p>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Negating Quantifiers — De Morgan's Laws for Quantifiers</div>
+      <div class="def-text">
+        <strong>¬(∀x P(x)) ≡ ∃x ¬P(x)</strong> — "Not all x satisfy P" means "Some x does not satisfy P."<br><br>
+        <strong>¬(∃x P(x)) ≡ ∀x ¬P(x)</strong> — "No x satisfies P" means "Every x fails to satisfy P."
+      </div>
+    </div>
+
+    <div class="prose"><p><strong>Nested Quantifiers:</strong> Quantifiers can be nested, and the order matters when mixing ∀ and ∃.</p></div>
+
+    <div class="math-block">∀x ∀y P(x,y)   ≡  ∀y ∀x P(x,y)       [Order doesn't matter for same quantifier]
+
+∀x ∃y P(x,y)  ≠  ∃y ∀x P(x,y)       [Order MATTERS when quantifiers differ!]
+
+Example:
+  ∀x ∃y (x + y = 0)   →  "For every x, there exists a y with x+y=0"   [TRUE over ℝ]
+  ∃y ∀x (x + y = 0)   →  "There exists a y that works for ALL x"        [FALSE]</div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — Translating to Predicate Logic</div>
+      <div class="def-text" style="color:var(--text)">
+        "Every computer science student needs to study discrete mathematics."<br>
+        Let CS(x) = "x is a CS student", Disc(x) = "x studies discrete math".<br>
+        Translation: <strong>∀x (CS(x) → Disc(x))</strong><br><br>
+        "Some student got an A in every course."<br>
+        Let S(x) = "x is a student", A(x,y) = "x got an A in course y".<br>
+        Translation: <strong>∃x (S(x) ∧ ∀y A(x,y))</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1.3 -->
+  <section class="section" id="s13">
+    <div class="section-header">
+      <span class="section-num">§1.3</span>
+      <h3 class="section-title">Computer Architecture — Boolean Algebra</h3>
+    </div>
+
+    <div class="prose">
+      <p>Boolean algebra, developed by George Boole in 1854, provides the mathematical foundation for digital circuits. Every logic gate in a processor implements a Boolean operation.</p>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Boolean Algebra</div>
+      <div class="def-text">Boolean algebra operates on the set {0, 1} (or {F, T}) with operations AND (·), OR (+), and NOT (¯). It satisfies all the same laws as propositional logic equivalences — identity, domination, idempotent, double negation, De Morgan's, etc.</div>
+    </div>
+
+    <div class="prose"><p><strong>Logic Gates</strong> are the physical implementations of Boolean operations in hardware:</p></div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0">
+      <div class="gate-demo" style="flex-direction:column;align-items:flex-start;gap:8px">
+        <div class="gate-label">AND Gate</div>
+        <div class="gate-sym">A · B</div>
+        <div style="font-size:12px;color:var(--text3);font-family:var(--mono)">Out=1 iff A=B=1</div>
+      </div>
+      <div class="gate-demo" style="flex-direction:column;align-items:flex-start;gap:8px">
+        <div class="gate-label">OR Gate</div>
+        <div class="gate-sym">A + B</div>
+        <div style="font-size:12px;color:var(--text3);font-family:var(--mono)">Out=1 iff A=1 or B=1</div>
+      </div>
+      <div class="gate-demo" style="flex-direction:column;align-items:flex-start;gap:8px">
+        <div class="gate-label">NOT Gate</div>
+        <div class="gate-sym">Ā</div>
+        <div style="font-size:12px;color:var(--text3);font-family:var(--mono)">Out=1 iff A=0</div>
+      </div>
+      <div class="gate-demo" style="flex-direction:column;align-items:flex-start;gap:8px">
+        <div class="gate-label">NAND Gate</div>
+        <div class="gate-sym">¬(A·B)</div>
+        <div style="font-size:12px;color:var(--text3);font-family:var(--mono)">Functionally complete</div>
+      </div>
+      <div class="gate-demo" style="flex-direction:column;align-items:flex-start;gap:8px">
+        <div class="gate-label">XOR Gate</div>
+        <div class="gate-sym">A ⊕ B</div>
+        <div style="font-size:12px;color:var(--text3);font-family:var(--mono)">Used in adders</div>
+      </div>
+    </div>
+
+    <div class="prose"><p><strong>Half Adder:</strong> A circuit that adds two 1-bit numbers. It produces a <em>Sum</em> bit and a <em>Carry</em> bit:</p></div>
+
+    <div class="math-block">Sum   = A ⊕ B    (XOR gate)
+Carry = A · B    (AND gate)
+
+Truth table:
+  A  B | Sum  Carry
+  0  0 |  0     0
+  0  1 |  1     0
+  1  0 |  1     0
+  1  1 |  0     1   ← 1+1 = 10 in binary</div>
+
+    <div class="prose"><p><strong>Full Adder:</strong> Adds three bits (A, B, and carry-in Cin). Used in multi-bit addition:</p></div>
+
+    <div class="math-block">Sum   = A ⊕ B ⊕ Cin
+Carry = (A · B) + (B · Cin) + (A · Cin)</div>
+
+    <div class="prose"><p><strong>Simplification using Boolean Laws:</strong> Complex Boolean expressions can be simplified to reduce the number of gates required in a circuit.</p></div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — Circuit Simplification</div>
+      <div class="def-text" style="color:var(--text)">
+        Simplify: F = AB + AB̄ + ĀB<br><br>
+        Step 1: AB + AB̄ = A(B + B̄) = A · 1 = A &nbsp;&nbsp;[Distributive, Complement, Identity]<br>
+        Step 2: F = A + ĀB<br>
+        Step 3: A + ĀB = (A + Ā)(A + B) = 1 · (A + B) = A + B &nbsp;&nbsp;[Distributive]<br><br>
+        Result: F = A + B &nbsp;— reduced from 3 AND gates + 2 OR gates to just 1 OR gate!
+      </div>
+    </div>
+  </section>
+</article>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     CHAPTER 2 — PROOFS
+═══════════════════════════════════════════════════════ -->
+<article class="chapter" id="ch2">
+  <div class="chapter-header">
+    <div class="chapter-num-badge" style="background:rgba(126,207,179,0.12);color:var(--accent2)">2</div>
+    <div class="chapter-title-block">
+      <h2>Proofs</h2>
+      <p>Ch. 1 & 5 — Rosen</p>
+    </div>
+  </div>
+
+  <!-- 2.1 -->
+  <section class="section" id="s21">
+    <div class="section-header">
+      <span class="section-num">§2.1</span>
+      <h3 class="section-title">Definition of Proofs & Axiomatic Systems</h3>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Definition — Proof</div>
+      <div class="def-text">A <strong>proof</strong> is a valid argument establishing the truth of a mathematical statement. It consists of a sequence of steps, each justified by axioms, definitions, previously proven theorems, or rules of inference. The statement being proved is called a <strong>theorem</strong>.</div>
+    </div>
+
+    <div class="prose">
+      <p><strong>Key terminology:</strong></p>
+    </div>
+    <ul class="styled-list">
+      <li><strong>Axiom / Postulate:</strong> A statement assumed to be true without proof — the starting points of a mathematical system.</li>
+      <li><strong>Theorem:</strong> A statement that has been proven true using axioms and rules of inference.</li>
+      <li><strong>Lemma:</strong> A helper theorem used to prove a larger theorem.</li>
+      <li><strong>Corollary:</strong> A theorem that follows quickly from another theorem.</li>
+      <li><strong>Conjecture:</strong> A statement believed to be true but not yet proven (e.g., Goldbach's Conjecture).</li>
+    </ul>
+
+    <div class="theorem-box">
+      <div class="thm-label">Axiomatic Systems</div>
+      <div class="thm-text">An <strong>axiomatic system</strong> consists of a set of axioms from which theorems are derived. A good axiomatic system is: (1) <strong>Consistent</strong> — no contradiction can be derived; (2) <strong>Independent</strong> — no axiom can be derived from others; (3) <strong>Complete</strong> — every true statement can be proven (Gödel showed this is impossible for systems containing arithmetic!).</div>
+    </div>
+  </section>
+
+  <!-- 2.2 -->
+  <section class="section" id="s22">
+    <div class="section-header">
+      <span class="section-num">§2.2</span>
+      <h3 class="section-title">Rules of Inference</h3>
+    </div>
+
+    <div class="prose">
+      <p>Rules of inference are templates for valid arguments. Each rule has <strong>premises</strong> (hypotheses) and a <strong>conclusion</strong>. If the premises are true, the conclusion must be true.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Rule Name</th><th>Form</th><th>Tautology</th></tr></thead>
+        <tbody>
+          <tr><td style="text-align:left;color:var(--accent)">Modus Ponens</td><td style="text-align:left;font-family:var(--mono);font-size:12px">p, p→q ⊢ q</td><td style="text-align:left;font-family:var(--mono);font-size:11px">(p ∧ (p→q)) → q</td></tr>
+          <tr><td style="text-align:left;color:var(--accent)">Modus Tollens</td><td style="text-align:left;font-family:var(--mono);font-size:12px">¬q, p→q ⊢ ¬p</td><td style="text-align:left;font-family:var(--mono);font-size:11px">(¬q ∧ (p→q)) → ¬p</td></tr>
+          <tr><td style="text-align:left;color:var(--accent)">Hypothetical Syllogism</td><td style="text-align:left;font-family:var(--mono);font-size:12px">p→q, q→r ⊢ p→r</td><td style="text-align:left;font-family:var(--mono);font-size:11px">Transitivity of →</td></tr>
+          <tr><td style="text-align:left;color:var(--accent)">Disjunctive Syllogism</td><td style="text-align:left;font-family:var(--mono);font-size:12px">p∨q, ¬p ⊢ q</td><td style="text-align:left;font-family:var(--mono);font-size:11px">(¬p ∧ (p∨q)) → q</td></tr>
+          <tr><td style="text-align:left;color:var(--accent)">Addition</td><td style="text-align:left;font-family:var(--mono);font-size:12px">p ⊢ p∨q</td><td style="text-align:left;font-family:var(--mono);font-size:11px">p → (p∨q)</td></tr>
+          <tr><td style="text-align:left;color:var(--accent)">Simplification</td><td style="text-align:left;font-family:var(--mono);font-size:12px">p∧q ⊢ p</td><td style="text-align:left;font-family:var(--mono);font-size:11px">(p∧q) → p</td></tr>
+          <tr><td style="text-align:left;color:var(--accent)">Conjunction</td><td style="text-align:left;font-family:var(--mono);font-size:12px">p, q ⊢ p∧q</td><td style="text-align:left;font-family:var(--mono);font-size:11px">((p)∧(q)) → (p∧q)</td></tr>
+          <tr><td style="text-align:left;color:var(--accent)">Resolution</td><td style="text-align:left;font-family:var(--mono);font-size:12px">p∨q, ¬p∨r ⊢ q∨r</td><td style="text-align:left;font-family:var(--mono);font-size:11px">Used in automated theorem proving</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — Formal Proof Using Rules of Inference</div>
+      <div class="def-text" style="color:var(--text)">
+        Premises: (1) p → q, (2) ¬q ∨ r, (3) ¬r, (4) p. Prove: ¬p (contradiction detected!)
+      </div>
+    </div>
+    <div class="proof-steps">
+      <div class="proof-step"><span class="step-num">1.</span><span class="step-stmt">¬r</span><span class="step-reason">Premise (3)</span></div>
+      <div class="proof-step"><span class="step-num">2.</span><span class="step-stmt">¬q ∨ r ≡ q → r</span><span class="step-reason">Implication equivalence</span></div>
+      <div class="proof-step"><span class="step-num">3.</span><span class="step-stmt">q → r, ¬r ⊢ ¬q</span><span class="step-reason">Modus Tollens on (2), (1)</span></div>
+      <div class="proof-step"><span class="step-num">4.</span><span class="step-stmt">p → q, ¬q ⊢ ¬p</span><span class="step-reason">Modus Tollens on premise (1), step 3</span></div>
+      <div class="proof-step"><span class="step-num">5.</span><span class="step-stmt">¬p and p are both true</span><span class="step-reason">Step 4 & premise (4) — Contradiction!</span></div>
+    </div>
+  </section>
+
+  <!-- 2.3 -->
+  <section class="section" id="s23">
+    <div class="section-header">
+      <span class="section-num">§2.3</span>
+      <h3 class="section-title">Types of Proofs</h3>
+    </div>
+
+    <div class="two-col">
+      <div class="def-box" style="margin:0">
+        <div class="def-label">Direct Proof</div>
+        <div class="def-text">To prove p → q: assume p is true, then use axioms/rules to derive q directly. Most common and straightforward method.</div>
+      </div>
+      <div class="def-box" style="margin:0">
+        <div class="def-label">Proof by Contrapositive</div>
+        <div class="def-text">To prove p → q: prove the contrapositive ¬q → ¬p instead. Useful when the "backward" direction is more natural.</div>
+      </div>
+      <div class="theorem-box" style="margin:0">
+        <div class="thm-label">Proof by Contradiction (Reductio ad Absurdum)</div>
+        <div class="thm-text">Assume ¬p (the negation of what you want to prove). Derive a logical contradiction. Since the contradiction means ¬p must be false, p must be true.</div>
+      </div>
+      <div class="theorem-box" style="margin:0">
+        <div class="thm-label">Proof by Induction</div>
+        <div class="thm-text">To prove ∀n P(n) for n ≥ base: (1) Base case: prove P(n₀). (2) Inductive step: assume P(k) (inductive hypothesis), prove P(k+1). Together these prove P(n) for all n ≥ n₀.</div>
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — Direct Proof: "If n is odd, then n² is odd"</div>
+      <div class="def-text" style="color:var(--text)">
+        Assume n is odd. Then n = 2k+1 for some integer k.<br>
+        n² = (2k+1)² = 4k² + 4k + 1 = 2(2k²+2k) + 1<br>
+        Since 2k²+2k is an integer, n² has the form 2m+1 — which is odd. □
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — Proof by Contradiction: √2 is irrational</div>
+      <div class="def-text" style="color:var(--text)">
+        Assume √2 is rational. Then √2 = p/q where p,q are integers with gcd(p,q)=1 (lowest terms).<br>
+        Squaring: 2 = p²/q² → p² = 2q² → p² is even → p is even (if p² even, p even).<br>
+        Write p = 2m. Then (2m)² = 2q² → 4m² = 2q² → q² = 2m² → q² is even → q is even.<br>
+        But then 2 | gcd(p,q), contradicting gcd(p,q)=1. Therefore √2 is irrational. □
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — Mathematical Induction: Sum of first n integers = n(n+1)/2</div>
+      <div class="def-text" style="color:var(--text)">
+        <strong>Base case (n=1):</strong> 1 = 1(2)/2 = 1. ✓<br><br>
+        <strong>Inductive step:</strong> Assume 1+2+...+k = k(k+1)/2 (Inductive Hypothesis).<br>
+        Show: 1+2+...+k+(k+1) = (k+1)(k+2)/2.<br><br>
+        LHS = [k(k+1)/2] + (k+1) = k(k+1)/2 + 2(k+1)/2 = (k+1)(k+2)/2 = RHS ✓<br><br>
+        By induction, the formula holds for all n ≥ 1. □
+      </div>
+    </div>
+
+    <div class="prose"><p><strong>Strong Induction:</strong> The inductive hypothesis assumes P(n₀), P(n₀+1), ..., P(k) all hold, then proves P(k+1). Useful when P(k+1) depends on multiple previous cases (e.g., Fibonacci analysis, prime factorization uniqueness).</p></div>
+  </section>
+
+  <!-- 2.4 -->
+  <section class="section" id="s24">
+    <div class="section-header">
+      <span class="section-num">§2.4</span>
+      <h3 class="section-title">Program Correctness & Loop Invariants</h3>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Hoare Triples</div>
+      <div class="def-text">Program correctness is expressed using <strong>Hoare triples</strong>: {P} S {Q}, read "if precondition P holds before executing statement S, then postcondition Q holds after." This is partial correctness — it says nothing about termination.</div>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Loop Invariant</div>
+      <div class="def-text">A <strong>loop invariant</strong> is a property that holds (1) before the loop begins, (2) after each iteration (if it held before that iteration), and (3) when the loop terminates — at which point it helps prove the postcondition.</div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — Loop Invariant for Computing n!</div>
+      <div class="def-text" style="color:var(--text); font-family:var(--mono); font-size:13px">
+        <pre style="font-family:var(--mono);font-size:13px;line-height:1.8">
+x := 1; k := 1
+while k ≤ n do
+    x := x * k
+    k := k + 1
+end while</pre>
+        <br>
+        <strong style="font-family:var(--body)">Loop invariant:</strong> x = k! at start of each iteration.<br><br>
+        Initialization: x=1, k=1 → x = 1 = 1! ✓<br>
+        Maintenance: If x = k! before iteration, then x := x*k = k! * k = (k+1-1)!... after x = (k)! and k becomes k+1, so x = (k+1-1)! = k! for new k. ✓<br>
+        Termination: When k = n+1, x = (n+1-1)! = n! ✓
+      </div>
+    </div>
+  </section>
+</article>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     CHAPTER 3 — SET THEORY
+═══════════════════════════════════════════════════════ -->
+<article class="chapter" id="ch3">
+  <div class="chapter-header">
+    <div class="chapter-num-badge" style="background:rgba(232,118,90,0.12);color:var(--accent3)">3</div>
+    <div class="chapter-title-block">
+      <h2>Set Theory</h2>
+      <p>Ch. 2 — Rosen</p>
+    </div>
+  </div>
+
+  <!-- 3.1 -->
+  <section class="section" id="s31">
+    <div class="section-header">
+      <span class="section-num">§3.1</span>
+      <h3 class="section-title">Russell's Paradox</h3>
+    </div>
+
+    <div class="prose">
+      <p>Naïve set theory (Cantor's) assumed any property could define a set: "the set of all x such that P(x)." In 1901, Bertrand Russell showed this leads to catastrophic contradiction.</p>
+    </div>
+
+    <div class="note-box">
+      <div class="note-label">Russell's Paradox (1901)</div>
+      <div class="def-text" style="color:var(--text)">Let R = {x : x ∉ x} — the set of all sets that do not contain themselves.<br><br>
+      Ask: Does R ∈ R?<br>
+      • If R ∈ R, then by definition R ∉ R. Contradiction!<br>
+      • If R ∉ R, then by definition R ∈ R. Contradiction!<br><br>
+      Either way, a contradiction arises. Naïve set theory is inconsistent.</div>
+    </div>
+
+    <div class="prose">
+      <p><strong>Resolution:</strong> Modern mathematics uses <strong>Zermelo-Fraenkel (ZF) set theory</strong> with the Axiom of Choice (ZFC). Key restrictions include the <em>Axiom of Separation</em> — you can only form subsets of existing sets, not arbitrary collections — preventing Russell's paradox by disallowing "the set of all sets."</p>
+    </div>
+
+    <div class="theorem-box">
+      <div class="thm-label">Key Set Operations</div>
+      <div class="thm-text">
+        Union: A ∪ B = {x | x ∈ A or x ∈ B}<br>
+        Intersection: A ∩ B = {x | x ∈ A and x ∈ B}<br>
+        Difference: A − B = {x | x ∈ A and x ∉ B}<br>
+        Complement: Ā = U − A (where U is the universal set)<br>
+        Power set: P(A) = {S | S ⊆ A} — if |A|=n, then |P(A)|=2ⁿ<br>
+        Cartesian product: A×B = {(a,b) | a∈A, b∈B}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.2 -->
+  <section class="section" id="s32">
+    <div class="section-header">
+      <span class="section-num">§3.2</span>
+      <h3 class="section-title">Countability</h3>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Definition — Cardinality & Bijection</div>
+      <div class="def-text">Two sets A and B have the same <strong>cardinality</strong> (|A| = |B|) if there exists a <strong>bijection</strong> (one-to-one correspondence) f: A → B. This is Cantor's definition and applies even to infinite sets — the size of an infinite set is measured by which sets it can be put in bijection with.</div>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Definition — Countable Set</div>
+      <div class="def-text">A set S is <strong>countable</strong> if it is either finite, or there exists a bijection from ℕ (the natural numbers) to S. Such a bijection is an explicit "listing" of all elements: s₁, s₂, s₃, ... A set that is not countable is <strong>uncountable</strong>.</div>
+    </div>
+
+    <div class="prose"><p><strong>Surprising countable sets:</strong></p></div>
+    <ul class="styled-list">
+      <li><strong>ℤ (integers):</strong> 0, 1, -1, 2, -2, 3, -3, ... — bijection with ℕ. Listing: f(n) = n/2 if n even, -(n+1)/2 if n odd.</li>
+      <li><strong>ℚ (rationals):</strong> Use Cantor's diagonal enumeration of a 2D grid of fractions p/q. Every rational appears infinitely many times; skip duplicates. Bijection exists — ℚ is countable!</li>
+      <li><strong>ℕ × ℕ:</strong> All pairs of natural numbers are countable via Cantor's pairing function: (0,0),(1,0),(0,1),(2,0),(1,1),(0,2),... (enumerate by anti-diagonals).</li>
+      <li><strong>Algebraic numbers:</strong> All roots of polynomials with integer coefficients. Countable because there are only countably many such polynomials.</li>
+    </ul>
+
+    <div class="theorem-box">
+      <div class="thm-label">Cantor's Pairing Function</div>
+      <div class="thm-text">π(k₁, k₂) = ½(k₁ + k₂)(k₁ + k₂ + 1) + k₂<br><br>This is a bijection ℕ×ℕ → ℕ, proving the Cartesian product of two countable sets is countable. By induction, any finite Cartesian product of countable sets is countable.</div>
+    </div>
+  </section>
+
+  <!-- 3.3 -->
+  <section class="section" id="s33">
+    <div class="section-header">
+      <span class="section-num">§3.3</span>
+      <h3 class="section-title">Uncountability</h3>
+    </div>
+
+    <div class="prose">
+      <p>Not all infinite sets are the same size. Cantor's greatest achievement was proving that ℝ (the real numbers) is <em>strictly larger</em> than ℕ — it cannot be put in bijection with the naturals.</p>
+    </div>
+
+    <div class="theorem-box">
+      <div class="thm-label">Theorem — Cantor's Diagonal Argument (1891)</div>
+      <div class="thm-text">The set of real numbers in [0,1] is uncountable.</div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">Proof — Cantor's Diagonal Argument</div>
+      <div class="def-text" style="color:var(--text)">
+        Suppose for contradiction that [0,1] is countable. Then we can list all real numbers in [0,1] as: r₁, r₂, r₃, ...<br><br>
+        Write each as its decimal expansion:<br>
+        r₁ = 0.<strong>d₁₁</strong>d₁₂d₁₃d₁₄...<br>
+        r₂ = 0.d₂₁<strong>d₂₂</strong>d₂₃d₂₄...<br>
+        r₃ = 0.d₃₁d₃₂<strong>d₃₃</strong>d₃₄...<br>
+        ...<br><br>
+        Construct a new number x = 0.x₁x₂x₃... where xᵢ ≠ dᵢᵢ (change each diagonal digit).<br><br>
+        x differs from r₁ in position 1, from r₂ in position 2, from rₙ in position n — so x ≠ rₙ for all n.<br>
+        But x ∈ [0,1], so x should be on our list. Contradiction! Therefore [0,1] is uncountable. □
+      </div>
+    </div>
+
+    <div class="prose">
+      <p><strong>Cantor's Theorem (General):</strong> For any set A, |A| &lt; |P(A)|. The power set is strictly larger. This gives an infinite hierarchy of infinities: ℵ₀ (countable) &lt; ℵ₁ &lt; ℵ₂ &lt; ...</p>
+      <p>The <strong>Continuum Hypothesis</strong> asks: is there any cardinality between ℵ₀ and |ℝ| = 2^ℵ₀? Gödel (1940) and Cohen (1963) together showed it is <em>independent</em> of ZFC — it can neither be proved nor disproved from the standard axioms.</p>
+    </div>
+  </section>
+
+  <!-- 3.4 -->
+  <section class="section" id="s34">
+    <div class="section-header">
+      <span class="section-num">§3.4</span>
+      <h3 class="section-title">Applications in Computability & Automata</h3>
+    </div>
+
+    <div class="prose"><p>Countability arguments are the foundation of theoretical computer science.</p></div>
+
+    <div class="theorem-box">
+      <div class="thm-label">Programs vs. Problems</div>
+      <div class="thm-text">The set of all computer programs (over any finite alphabet) is <strong>countable</strong> — each program is a finite string, and the set of all finite strings over a finite alphabet is countable.<br><br>
+      The set of all decision problems (functions from Σ* to {0,1}, or equivalently subsets of Σ*) corresponds to P(Σ*), which is <strong>uncountable</strong>.<br><br>
+      Therefore: there are strictly more problems than programs. Most problems are <strong>uncomputable</strong>!</div>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">The Halting Problem (Turing, 1936)</div>
+      <div class="def-text">The <strong>Halting Problem</strong>: Given a program P and input I, does P halt on I? This problem is <strong>undecidable</strong> — no algorithm can solve it for all inputs.<br><br>
+      Proof sketch (diagonalization): Assume a halter H(P,I) exists. Build D(P) = if H(P,P) says "halts" then loop forever, else halt. Ask D(D) — contradiction in either case. □</div>
+    </div>
+
+    <div class="prose">
+      <p><strong>Countability and Automata:</strong> The set of languages recognized by DFAs (regular languages), NFAs, PDAs (context-free), and Turing machines form a strict hierarchy. Since there are uncountably many languages but only countably many machines, most languages fall outside any of these classes.</p>
+    </div>
+  </section>
+</article>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     CHAPTER 4 — ABSTRACT ALGEBRA
+═══════════════════════════════════════════════════════ -->
+<article class="chapter" id="ch4">
+  <div class="chapter-header">
+    <div class="chapter-num-badge" style="background:rgba(143,184,232,0.12);color:var(--accent4)">4</div>
+    <div class="chapter-title-block">
+      <h2>Abstract Algebra</h2>
+      <p>Ch. 4 — Rosen</p>
+    </div>
+  </div>
+
+  <!-- 4.1 -->
+  <section class="section" id="s41">
+    <div class="section-header">
+      <span class="section-num">§4.1</span>
+      <h3 class="section-title">Axioms of Group Theory</h3>
+    </div>
+
+    <div class="prose">
+      <p>Abstract algebra studies algebraic structures — sets equipped with operations satisfying certain axioms. The most fundamental structure is a <strong>group</strong>.</p>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Definition — Group</div>
+      <div class="def-text">A <strong>group</strong> (G, ★) is a set G together with a binary operation ★: G×G → G satisfying four axioms:<br><br>
+        <strong>G1 — Closure:</strong> ∀a,b ∈ G: a★b ∈ G<br>
+        <strong>G2 — Associativity:</strong> ∀a,b,c ∈ G: (a★b)★c = a★(b★c)<br>
+        <strong>G3 — Identity:</strong> ∃e ∈ G such that ∀a ∈ G: e★a = a★e = a<br>
+        <strong>G4 — Inverse:</strong> ∀a ∈ G, ∃a⁻¹ ∈ G such that a★a⁻¹ = a⁻¹★a = e
+      </div>
+    </div>
+
+    <div class="theorem-box">
+      <div class="thm-label">Abelian (Commutative) Group</div>
+      <div class="thm-text">A group (G,★) is <strong>abelian</strong> if it additionally satisfies:<br>
+        <strong>G5 — Commutativity:</strong> ∀a,b ∈ G: a★b = b★a</div>
+    </div>
+
+    <div class="prose"><p><strong>Basic theorems from the axioms:</strong></p></div>
+    <ul class="styled-list">
+      <li>The identity element e is unique.</li>
+      <li>Each element has a unique inverse.</li>
+      <li>The inverse of a⁻¹ is a: (a⁻¹)⁻¹ = a.</li>
+      <li>The inverse of a product: (a★b)⁻¹ = b⁻¹★a⁻¹ (reverse order!).</li>
+      <li>Cancellation law: a★b = a★c implies b = c.</li>
+    </ul>
+  </section>
+
+  <!-- 4.2 -->
+  <section class="section" id="s42">
+    <div class="section-header">
+      <span class="section-num">§4.2</span>
+      <h3 class="section-title">Addition Modulo Groups — ℤₙ</h3>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Definition — ℤₙ: Integers Modulo n</div>
+      <div class="def-text">ℤₙ = {0, 1, 2, ..., n-1} with addition modulo n. For a,b ∈ ℤₙ: a +ₙ b = (a+b) mod n.<br><br>
+      (ℤₙ, +ₙ) is an abelian group with identity 0 and inverse of a being (n−a) mod n.</div>
+    </div>
+
+    <div class="prose"><p><strong>Verification for ℤ₅ = {0,1,2,3,4}:</strong></p></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>+₅</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--accent);font-weight:500">0</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+          <tr><td style="color:var(--accent);font-weight:500">1</td><td>1</td><td>2</td><td>3</td><td>4</td><td>0</td></tr>
+          <tr><td style="color:var(--accent);font-weight:500">2</td><td>2</td><td>3</td><td>4</td><td>0</td><td>1</td></tr>
+          <tr><td style="color:var(--accent);font-weight:500">3</td><td>3</td><td>4</td><td>0</td><td>1</td><td>2</td></tr>
+          <tr><td style="color:var(--accent);font-weight:500">4</td><td>4</td><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose"><p>Each row and column is a permutation of ℤ₅ (Latin square property). Identity = 0. Inverse of 3 is 2 (3+2=5≡0 mod 5). This is the cyclic group C₅.</p></div>
+  </section>
+
+  <!-- 4.3 -->
+  <section class="section" id="s43">
+    <div class="section-header">
+      <span class="section-num">§4.3</span>
+      <h3 class="section-title">Multiplication Modulo Groups — ℤₙ*</h3>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Definition — ℤₙ* (Multiplicative Group mod n)</div>
+      <div class="def-text">ℤₙ* = {a ∈ ℤₙ : gcd(a, n) = 1} — the set of integers from 1 to n-1 that are <strong>coprime</strong> to n, under multiplication mod n. This forms a group (multiplication mod n is closed on this set, and each element has an inverse).</div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — ℤ₁₀* = {1, 3, 7, 9}</div>
+      <div class="def-text" style="color:var(--text)">
+        gcd(1,10)=1 ✓, gcd(3,10)=1 ✓, gcd(7,10)=1 ✓, gcd(9,10)=1 ✓<br>
+        |ℤ₁₀*| = φ(10) = φ(2)·φ(5) = 1·4 = 4 (Euler's totient function)<br>
+        Inverses: 1⁻¹=1, 3⁻¹=7 (3·7=21≡1), 7⁻¹=3, 9⁻¹=9 (9·9=81≡1)
+      </div>
+    </div>
+
+    <div class="theorem-box">
+      <div class="thm-label">Euler's Theorem</div>
+      <div class="thm-text">If gcd(a,n) = 1, then <strong>aᶠ⁽ⁿ⁾ ≡ 1 (mod n)</strong>, where φ(n) is Euler's totient function.<br><br>
+      Special case — Fermat's Little Theorem: If p is prime and p ∤ a, then <strong>aᵖ⁻¹ ≡ 1 (mod p)</strong>.</div>
+    </div>
+
+    <div class="prose"><p><strong>Computing inverses:</strong> Use the Extended Euclidean Algorithm. To find a⁻¹ mod n, express gcd(a,n) = 1 = ax + ny for integers x,y. Then x ≡ a⁻¹ (mod n).</p></div>
+  </section>
+
+  <!-- 4.4 -->
+  <section class="section" id="s44">
+    <div class="section-header">
+      <span class="section-num">§4.4</span>
+      <h3 class="section-title">Other Important Groups</h3>
+    </div>
+
+    <div class="two-col">
+      <div class="small-card accent-c4">
+        <h4>(ℤ, +)</h4>
+        <p>Infinite abelian group. Identity = 0. Inverse of n = −n. Not finite, not cyclic in the same sense as ℤₙ, but generated by 1 (ℤ = ⟨1⟩ as an additive group).</p>
+      </div>
+      <div class="small-card accent-c4">
+        <h4>(ℝ*, ×)</h4>
+        <p>Non-zero reals under multiplication. Abelian group. Identity = 1. Inverse of x = 1/x. Contains both positive and negative elements.</p>
+      </div>
+      <div class="small-card accent-c4">
+        <h4>Sₙ — Symmetric Group</h4>
+        <p>All permutations of n elements under composition. |Sₙ| = n!. Non-abelian for n ≥ 3. Every finite group embeds into some Sₙ (Cayley's theorem).</p>
+      </div>
+      <div class="small-card accent-c4">
+        <h4>GL(n, F) — General Linear Group</h4>
+        <p>All n×n invertible matrices over field F under matrix multiplication. Non-abelian for n ≥ 2. Fundamental in physics and geometry.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4.5 -->
+  <section class="section" id="s45">
+    <div class="section-header">
+      <span class="section-num">§4.5</span>
+      <h3 class="section-title">Order of an Element & Order of a Group</h3>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Definition — Order</div>
+      <div class="def-text"><strong>Order of a group</strong> |G|: The number of elements in G (may be infinite).<br><br>
+      <strong>Order of an element</strong> ord(a): The smallest positive integer n such that aⁿ = e (the identity). If no such n exists, a has infinite order.</div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — Orders in ℤ₁₂</div>
+      <div class="def-text" style="color:var(--text)">
+        ord(1) = 12 &nbsp;(1,2,3,...,12≡0)<br>
+        ord(2) = 6 &nbsp;&nbsp;(2,4,6,8,10,12≡0)<br>
+        ord(3) = 4 &nbsp;&nbsp;(3,6,9,12≡0)<br>
+        ord(4) = 3 &nbsp;&nbsp;(4,8,12≡0)<br>
+        ord(6) = 2 &nbsp;&nbsp;(6,12≡0)<br>
+        ord(0) = 1 &nbsp;&nbsp;(identity)<br><br>
+        <em>Pattern:</em> ord(k) = n/gcd(k,n) in ℤₙ. In ℤ₁₂: ord(4) = 12/gcd(4,12) = 12/4 = 3. ✓
+      </div>
+    </div>
+
+    <div class="theorem-box">
+      <div class="thm-label">Theorem</div>
+      <div class="thm-text">In a finite group G of order n: for every element a ∈ G, ord(a) divides |G|. (This follows from Lagrange's theorem.)</div>
+    </div>
+  </section>
+
+  <!-- 4.6 -->
+  <section class="section" id="s46">
+    <div class="section-header">
+      <span class="section-num">§4.6</span>
+      <h3 class="section-title">Cyclic Groups</h3>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Definition — Cyclic Group</div>
+      <div class="def-text">A group G is <strong>cyclic</strong> if there exists an element g ∈ G (called a <strong>generator</strong>) such that every element of G can be written as a power of g: G = {gᵏ : k ∈ ℤ} = ⟨g⟩.<br><br>
+      Every cyclic group is abelian. Every finite cyclic group of order n is isomorphic to ℤₙ. Every infinite cyclic group is isomorphic to ℤ.</div>
+    </div>
+
+    <div class="prose"><p><strong>Generators of ℤₙ:</strong> An element k ∈ ℤₙ is a generator iff gcd(k, n) = 1. The number of generators is φ(n).</p></div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — Generators of ℤ₈</div>
+      <div class="def-text" style="color:var(--text)">
+        ℤ₈ = {0,1,2,3,4,5,6,7}. Generators are elements with gcd(k,8)=1: k ∈ {1,3,5,7}.<br>
+        φ(8) = 4 generators.<br><br>
+        Verify ⟨3⟩: 3,6,9≡1,4,7,10≡2,5,8≡0 = {3,6,1,4,7,2,5,0} = all of ℤ₈. ✓
+      </div>
+    </div>
+
+    <div class="theorem-box">
+      <div class="thm-label">Subgroups of Cyclic Groups</div>
+      <div class="thm-text">Let G = ⟨g⟩ be cyclic of order n. For each divisor d of n, there is exactly one subgroup of order d: H = ⟨gⁿ/ᵈ⟩. Every subgroup of a cyclic group is cyclic.</div>
+    </div>
+  </section>
+
+  <!-- 4.7 -->
+  <section class="section" id="s47">
+    <div class="section-header">
+      <span class="section-num">§4.7</span>
+      <h3 class="section-title">Lagrange's Theorem & Corollaries</h3>
+    </div>
+
+    <div class="theorem-box">
+      <div class="thm-label">Lagrange's Theorem</div>
+      <div class="thm-text">If G is a finite group and H is a subgroup of G, then |H| divides |G|.<br><br>
+      The quotient |G|/|H| is called the <strong>index</strong> of H in G, written [G:H].</div>
+    </div>
+
+    <div class="prose"><p><strong>Proof sketch:</strong> Partition G into left cosets aH = {ah : h ∈ H}. Each coset has exactly |H| elements, cosets are disjoint, and their union is G. So |G| = [G:H] · |H|.</p></div>
+
+    <div class="prose"><p><strong>Key Corollaries:</strong></p></div>
+    <ul class="styled-list">
+      <li><strong>Corollary 1:</strong> The order of any element a ∈ G divides |G|, since ⟨a⟩ is a subgroup of order ord(a).</li>
+      <li><strong>Corollary 2:</strong> For any a ∈ G: a^|G| = e. (Very useful in modular arithmetic!)</li>
+      <li><strong>Corollary 3:</strong> Any group of prime order p is cyclic and isomorphic to ℤₚ.</li>
+      <li><strong>Corollary 4:</strong> Fermat's Little Theorem follows: for prime p and gcd(a,p)=1, aᵖ⁻¹ ≡ 1 (mod p) since |ℤₚ*| = p-1.</li>
+    </ul>
+
+    <div class="example-box">
+      <div class="ex-label">Example — Fast Modular Exponentiation via Lagrange</div>
+      <div class="def-text" style="color:var(--text)">
+        Compute 3⁷⁴ mod 5.<br>
+        By Fermat's Little Theorem: 3⁴ ≡ 1 (mod 5).<br>
+        74 = 4·18 + 2, so 3⁷⁴ = (3⁴)¹⁸ · 3² ≡ 1¹⁸ · 9 ≡ 9 ≡ 4 (mod 5). ✓
+      </div>
+    </div>
+  </section>
+
+  <!-- 4.8 -->
+  <section class="section" id="s48">
+    <div class="section-header">
+      <span class="section-num">§4.8</span>
+      <h3 class="section-title">Axioms of Ring Theory</h3>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Definition — Ring</div>
+      <div class="def-text">A <strong>ring</strong> (R, +, ×) is a set R with two binary operations satisfying:<br><br>
+        <strong>R1–R4:</strong> (R, +) is an abelian group (with identity 0)<br>
+        <strong>R5 — Multiplicative Closure:</strong> a·b ∈ R for all a,b ∈ R<br>
+        <strong>R6 — Multiplicative Associativity:</strong> (a·b)·c = a·(b·c)<br>
+        <strong>R7 — Distributivity:</strong> a·(b+c) = a·b + a·c &nbsp;and&nbsp; (a+b)·c = a·c + b·c
+      </div>
+    </div>
+
+    <div class="prose"><p><strong>Optional additional properties</strong> that a ring may or may not have:</p></div>
+    <ul class="styled-list">
+      <li><strong>Commutative ring:</strong> a·b = b·a for all a,b (e.g., ℤ, ℚ, ℤₙ)</li>
+      <li><strong>Ring with unity (unital ring):</strong> There exists 1 ∈ R with 1·a = a·1 = a</li>
+      <li><strong>Integral domain:</strong> Commutative, with unity, no zero divisors (ab=0 ⟹ a=0 or b=0)</li>
+      <li><strong>Division ring (skew field):</strong> Every non-zero element has a multiplicative inverse</li>
+    </ul>
+
+    <div class="example-box">
+      <div class="ex-label">Examples of Rings</div>
+      <div class="def-text" style="color:var(--text)">
+        ℤ — integers: commutative ring with unity, integral domain<br>
+        ℤₙ — integers mod n: commutative ring with unity; integral domain iff n is prime<br>
+        M₂(ℝ) — 2×2 real matrices: ring with unity, NOT commutative, has zero divisors<br>
+        2ℤ — even integers: commutative ring, NO unity<br>
+        ℝ[x] — polynomials over ℝ: commutative ring with unity, integral domain
+      </div>
+    </div>
+  </section>
+
+  <!-- 4.9 -->
+  <section class="section" id="s49">
+    <div class="section-header">
+      <span class="section-num">§4.9</span>
+      <h3 class="section-title">Polynomial Rings</h3>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Definition — Polynomial Ring R[x]</div>
+      <div class="def-text">For a ring R, the <strong>polynomial ring</strong> R[x] consists of all polynomials aₙxⁿ + ... + a₁x + a₀ with coefficients aᵢ ∈ R, under polynomial addition and multiplication.</div>
+    </div>
+
+    <div class="prose">
+      <p>If R is an integral domain, so is R[x]. Polynomials over a field F form a <strong>Euclidean domain</strong> — division with remainder is possible.</p>
+      <p><strong>Division Algorithm for Polynomials:</strong> For f(x), g(x) ∈ F[x] with g ≠ 0, there exist unique q(x), r(x) such that f(x) = g(x)·q(x) + r(x) where deg(r) &lt; deg(g).</p>
+    </div>
+
+    <div class="theorem-box">
+      <div class="thm-label">Irreducible Polynomials</div>
+      <div class="thm-text">A polynomial p(x) ∈ F[x] of degree ≥ 1 is <strong>irreducible</strong> over F if it cannot be factored into two polynomials of smaller degree with coefficients in F.<br><br>
+      Irreducible polynomials play the role of primes in polynomial rings. The quotient ring F[x]/⟨p(x)⟩ is a field when p(x) is irreducible — this is how we construct finite fields!</div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — GF(4) = ℤ₂[x] / ⟨x²+x+1⟩</div>
+      <div class="def-text" style="color:var(--text)">
+        x²+x+1 is irreducible over ℤ₂ (it has no roots in ℤ₂: f(0)=1≠0, f(1)=1≠0).<br>
+        GF(4) = {0, 1, x, x+1} (all polynomials mod x²+x+1 over ℤ₂).<br>
+        Multiplication: x·x = x² ≡ x+1 (since x²+x+1≡0 → x²≡-x-1≡x+1 in ℤ₂)<br>
+        This 4-element field is used in error-correcting codes and AES encryption.
+      </div>
+    </div>
+  </section>
+
+  <!-- 4.10 -->
+  <section class="section" id="s410">
+    <div class="section-header">
+      <span class="section-num">§4.10</span>
+      <h3 class="section-title">Axioms of Fields</h3>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Definition — Field</div>
+      <div class="def-text">A <strong>field</strong> (F, +, ×) is a commutative ring with unity where every non-zero element has a multiplicative inverse:<br><br>
+        <strong>F1–F7:</strong> (F, +, ×) is a commutative ring with unity (1 ≠ 0)<br>
+        <strong>F8:</strong> ∀a ∈ F, a ≠ 0: ∃a⁻¹ ∈ F such that a · a⁻¹ = 1
+      </div>
+    </div>
+
+    <div class="prose"><p><strong>Key examples:</strong> ℚ, ℝ, ℂ (infinite fields). ℤₚ for prime p (finite field = Galois field GF(p)). GF(pⁿ) for prime p and n ≥ 1.</p></div>
+
+    <div class="theorem-box">
+      <div class="thm-label">Classification of Finite Fields</div>
+      <div class="thm-text">For every prime p and positive integer n, there exists exactly one finite field (up to isomorphism) of order pⁿ, denoted GF(pⁿ) or 𝔽_{pⁿ}. There are no finite fields of any other order.</div>
+    </div>
+  </section>
+
+  <!-- 4.11 -->
+  <section class="section" id="s411">
+    <div class="section-header">
+      <span class="section-num">§4.11</span>
+      <h3 class="section-title">Primitive Elements</h3>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Definition — Primitive Element (Primitive Root)</div>
+      <div class="def-text">An element g ∈ GF(pⁿ)* is a <strong>primitive element</strong> (or primitive root) if it is a generator of the multiplicative group GF(pⁿ)* — i.e., every non-zero element of GF(pⁿ) is a power of g.</div>
+    </div>
+
+    <div class="theorem-box">
+      <div class="thm-label">Theorem — Existence of Primitive Roots</div>
+      <div class="thm-text">The multiplicative group of any finite field GF(pⁿ) is <strong>cyclic</strong>. Therefore primitive elements always exist. The number of primitive elements is φ(pⁿ − 1).</div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — Primitive Roots mod 7</div>
+      <div class="def-text" style="color:var(--text)">
+        ℤ₇* = {1,2,3,4,5,6}, order = 6.<br><br>
+        Check g=3: 3¹=3, 3²=2, 3³=6, 3⁴=4, 3⁵=5, 3⁶=1. All 6 elements generated! g=3 is primitive.<br>
+        Check g=2: 2¹=2, 2²=4, 2³=1. Only generates {1,2,4}. NOT primitive.<br><br>
+        Number of primitive roots = φ(6) = φ(2)·φ(3) = 1·2 = 2. Indeed: g=3 and g=5 are the primitive roots.
+      </div>
+    </div>
+  </section>
+
+  <!-- 4.12 -->
+  <section class="section" id="s412">
+    <div class="section-header">
+      <span class="section-num">§4.12</span>
+      <h3 class="section-title">Cryptography — Discrete Logarithm & Diffie-Hellman</h3>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Discrete Logarithm Problem (DLP)</div>
+      <div class="def-text">Given a prime p, a primitive root g mod p, and an element h ∈ ℤₚ*, find the integer x such that gˣ ≡ h (mod p).<br><br>
+      This x is written x = log_g(h) and called the <strong>discrete logarithm</strong> of h base g. Computing gˣ mod p is fast (O(log x) multiplications using fast exponentiation), but inverting it — finding x from gˣ — is believed to be computationally hard (no polynomial-time classical algorithm known for large p).</div>
+    </div>
+
+    <div class="theorem-box">
+      <div class="thm-label">Diffie-Hellman Key Exchange (1976)</div>
+      <div class="thm-text">Allows two parties (Alice and Bob) to establish a shared secret over a public channel, without ever transmitting the secret. First public-key cryptographic protocol.</div>
+    </div>
+
+    <div class="proof-steps">
+      <div class="proof-step"><span class="step-num">Setup</span><span class="step-stmt">Public: large prime p, primitive root g mod p</span><span class="step-reason">Known to everyone</span></div>
+      <div class="proof-step"><span class="step-num">Alice</span><span class="step-stmt">Chooses secret a, computes A = gᵃ mod p, sends A to Bob</span><span class="step-reason">a kept private</span></div>
+      <div class="proof-step"><span class="step-num">Bob</span><span class="step-stmt">Chooses secret b, computes B = gᵇ mod p, sends B to Alice</span><span class="step-reason">b kept private</span></div>
+      <div class="proof-step"><span class="step-num">Alice</span><span class="step-stmt">Computes K = Bᵃ mod p = gᵃᵇ mod p</span><span class="step-reason">Shared secret</span></div>
+      <div class="proof-step"><span class="step-num">Bob</span><span class="step-stmt">Computes K = Aᵇ mod p = gᵃᵇ mod p</span><span class="step-reason">Same shared secret!</span></div>
+      <div class="proof-step"><span class="step-num">Eve</span><span class="step-stmt">Sees p, g, A=gᵃ, B=gᵇ — needs to find gᵃᵇ (Diffie-Hellman Problem)</span><span class="step-reason">Computationally infeasible</span></div>
+    </div>
+
+    <div class="note-box">
+      <div class="note-label">Security Basis</div>
+      <div class="def-text" style="color:var(--text)">Breaking DH requires solving the Computational DH Problem: given gᵃ and gᵇ, find gᵃᵇ. This is as hard as the discrete logarithm for most groups. For security, p must be a 2048+ bit prime and g must be a primitive root. Modern implementations (TLS, SSH) use DH or its elliptic-curve variant (ECDH) where the group is points on an elliptic curve.</div>
+    </div>
+  </section>
+</article>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     CHAPTER 5 — ADVANCED COUNTING
+═══════════════════════════════════════════════════════ -->
+<article class="chapter" id="ch5">
+  <div class="chapter-header">
+    <div class="chapter-num-badge" style="background:rgba(196,126,196,0.12);color:var(--accent5)">5</div>
+    <div class="chapter-title-block">
+      <h2>Advanced Counting</h2>
+      <p>Ch. 8 — Rosen</p>
+    </div>
+  </div>
+
+  <!-- 5.1 -->
+  <section class="section" id="s51">
+    <div class="section-header">
+      <span class="section-num">§5.1</span>
+      <h3 class="section-title">Recurrence Relations of Recursive Algorithms</h3>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Definition — Recurrence Relation</div>
+      <div class="def-text">A <strong>recurrence relation</strong> defines each term of a sequence as a function of one or more previous terms. For algorithm analysis, T(n) represents the running time on an input of size n.</div>
+    </div>
+
+    <div class="prose"><p><strong>Setting up recurrences:</strong> Analyze the algorithm's structure to count operations as a function of input size, expressing T(n) in terms of T on smaller inputs.</p></div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — Factorial (recursive)</div>
+      <div class="def-text" style="color:var(--text);font-family:var(--mono);font-size:13px">
+        <pre>factorial(n):
+    if n = 0: return 1
+    return n * factorial(n-1)</pre>
+        <br>
+        <span style="font-family:var(--body)">Recurrence: T(n) = T(n−1) + 1, T(0) = 1<br>
+        Solving by iteration: T(n) = T(n−1)+1 = T(n−2)+2 = ... = T(0)+n = n+1 = O(n)</span>
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — Tower of Hanoi</div>
+      <div class="def-text" style="color:var(--text)">
+        Move n disks from peg A to peg C using peg B:<br>
+        1. Move n−1 disks A→B (T(n−1) moves)<br>
+        2. Move largest disk A→C (1 move)<br>
+        3. Move n−1 disks B→C (T(n−1) moves)<br><br>
+        Recurrence: T(n) = 2T(n−1) + 1, T(1) = 1<br>
+        Solution: T(n) = 2ⁿ − 1 (proven by substitution or induction)<br>
+        <em>This exponential growth means 64 disks would take ~585 billion years at 1 move/second!</em>
+      </div>
+    </div>
+
+    <div class="prose"><p><strong>Linear Homogeneous Recurrences with Constant Coefficients:</strong></p></div>
+    <div class="math-block">Form: aₙ = c₁aₙ₋₁ + c₂aₙ₋₂ + ... + cₖaₙ₋ₖ
+
+Characteristic equation: xᵏ = c₁xᵏ⁻¹ + c₂xᵏ⁻² + ... + cₖ
+
+If roots r₁, r₂, ..., rₖ are distinct:
+  aₙ = α₁r₁ⁿ + α₂r₂ⁿ + ... + αₖrₖⁿ
+
+Determine α's from initial conditions.</div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — Fibonacci: F(n) = F(n−1) + F(n−2), F(0)=0, F(1)=1</div>
+      <div class="def-text" style="color:var(--text)">
+        Characteristic equation: x² = x + 1 → x² − x − 1 = 0<br>
+        Roots: r₁ = (1+√5)/2 = φ ≈ 1.618 (golden ratio), r₂ = (1−√5)/2 ≈ −0.618<br><br>
+        General solution: F(n) = α₁φⁿ + α₂((1−√5)/2)ⁿ<br>
+        From F(0)=0: α₁ + α₂ = 0 → α₂ = −α₁<br>
+        From F(1)=1: α₁φ + α₂(1−√5)/2 = 1 → α₁ = 1/√5<br><br>
+        <strong>Binet's Formula:</strong> F(n) = (φⁿ − ψⁿ)/√5 &nbsp;where ψ = (1−√5)/2
+      </div>
+    </div>
+  </section>
+
+  <!-- 5.2 -->
+  <section class="section" id="s52">
+    <div class="section-header">
+      <span class="section-num">§5.2</span>
+      <h3 class="section-title">Recurrence Relations of Divide & Conquer Algorithms</h3>
+    </div>
+
+    <div class="prose">
+      <p>Divide-and-conquer algorithms split a problem of size n into a subproblems, each of size n/b, do f(n) additional work, then combine. This gives a characteristic recurrence form.</p>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Divide & Conquer Recurrence</div>
+      <div class="def-text">T(n) = a·T(n/b) + f(n)<br><br>
+        a = number of subproblems<br>
+        b = factor by which problem size is reduced<br>
+        f(n) = cost of dividing and combining</div>
+    </div>
+
+    <div class="two-col">
+      <div class="example-box" style="margin:0">
+        <div class="ex-label">Merge Sort</div>
+        <div class="def-text" style="color:var(--text)">
+          T(n) = 2T(n/2) + O(n)<br>
+          a=2, b=2, f(n)=n<br>
+          Solution: T(n) = O(n log n)
+        </div>
+      </div>
+      <div class="example-box" style="margin:0">
+        <div class="ex-label">Binary Search</div>
+        <div class="def-text" style="color:var(--text)">
+          T(n) = T(n/2) + O(1)<br>
+          a=1, b=2, f(n)=1<br>
+          Solution: T(n) = O(log n)
+        </div>
+      </div>
+      <div class="example-box" style="margin:0">
+        <div class="ex-label">Strassen's Matrix Multiply</div>
+        <div class="def-text" style="color:var(--text)">
+          T(n) = 7T(n/2) + O(n²)<br>
+          a=7, b=2, f(n)=n²<br>
+          Solution: T(n) = O(n^log₂7) ≈ O(n^2.807)
+        </div>
+      </div>
+      <div class="example-box" style="margin:0">
+        <div class="ex-label">Naive Matrix Multiply</div>
+        <div class="def-text" style="color:var(--text)">
+          T(n) = 8T(n/2) + O(n²)<br>
+          a=8, b=2, f(n)=n²<br>
+          Solution: T(n) = O(n³)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5.3 -->
+  <section class="section" id="s53">
+    <div class="section-header">
+      <span class="section-num">§5.3</span>
+      <h3 class="section-title">Master's Theorem & Growth of Functions</h3>
+    </div>
+
+    <div class="theorem-box">
+      <div class="thm-label">Master Theorem</div>
+      <div class="thm-text">For T(n) = aT(n/b) + f(n) with a ≥ 1, b > 1, let <strong>c* = log_b(a)</strong>.<br><br>
+        <strong>Case 1:</strong> If f(n) = O(nᶜ) for c &lt; c*, then T(n) = Θ(n^c*).<br>
+        (Subproblems dominate — recursion tree has exponential leaf growth)<br><br>
+        <strong>Case 2:</strong> If f(n) = Θ(n^c*), then T(n) = Θ(n^c* · log n).<br>
+        (Each level of recursion tree costs the same — log n levels)<br><br>
+        <strong>Case 3:</strong> If f(n) = Ω(nᶜ) for c > c*, and af(n/b) ≤ δf(n) for some δ &lt; 1, then T(n) = Θ(f(n)).<br>
+        (Top-level work dominates)
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">Applying the Master Theorem</div>
+      <div class="def-text" style="color:var(--text)">
+        <strong>T(n) = 2T(n/2) + n</strong>: a=2, b=2, c*=log₂2=1, f(n)=n=n¹. Case 2: T(n)=Θ(n log n). ✓<br><br>
+        <strong>T(n) = 9T(n/3) + n</strong>: a=9, b=3, c*=log₃9=2, f(n)=n=n¹ &lt; n²=n^c*. Case 1: T(n)=Θ(n²).<br><br>
+        <strong>T(n) = 3T(n/4) + n log n</strong>: a=3, b=4, c*=log₄3≈0.79, f(n)=n log n = Ω(n^0.9). Case 3: T(n)=Θ(n log n).
+      </div>
+    </div>
+
+    <div class="prose"><p><strong>Big-O, Big-Ω, Big-Θ (Asymptotic Notation):</strong></p></div>
+    <div class="math-block">f(n) = O(g(n)):   ∃c>0, n₀ such that f(n) ≤ c·g(n) for all n ≥ n₀   [upper bound]
+f(n) = Ω(g(n)):   ∃c>0, n₀ such that f(n) ≥ c·g(n) for all n ≥ n₀   [lower bound]
+f(n) = Θ(g(n)):   f(n) = O(g(n)) AND f(n) = Ω(g(n))                   [tight bound]
+
+Growth hierarchy:
+  O(1) ⊂ O(log n) ⊂ O(n) ⊂ O(n log n) ⊂ O(n²) ⊂ O(n³) ⊂ O(2ⁿ) ⊂ O(n!)</div>
+  </section>
+
+  <!-- 5.4 -->
+  <section class="section" id="s54">
+    <div class="section-header">
+      <span class="section-num">§5.4</span>
+      <h3 class="section-title">Generating Functions</h3>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Definition — Ordinary Generating Function</div>
+      <div class="def-text">The <strong>generating function</strong> of a sequence {aₙ}ₙ≥₀ = a₀, a₁, a₂, ... is the formal power series:<br><br>
+        G(x) = a₀ + a₁x + a₂x² + a₃x³ + ... = Σₙ≥₀ aₙxⁿ<br><br>
+        We treat x as a formal variable (not necessarily convergent). The coefficient of xⁿ "encodes" the n-th term of the sequence.</div>
+    </div>
+
+    <div class="prose"><p><strong>Key generating function identities:</strong></p></div>
+    <div class="math-block">1/(1-x)  =  1 + x + x² + x³ + ...         [geometric series, aₙ = 1]
+
+1/(1-x)² =  Σₙ≥₀ (n+1)xⁿ                [derivative of above]
+
+1/(1-ax) =  1 + ax + a²x² + ...          [aₙ = aⁿ]
+
+eˣ       =  Σₙ≥₀ xⁿ/n!                   [exponential GF for 1/n!]
+
+(1+x)ⁿ   =  Σₖ₌₀ⁿ C(n,k)xᵏ              [binomial theorem]
+
+1/(1-x)ⁿ =  Σₖ≥₀ C(n+k-1, k)xᵏ          [stars and bars]</div>
+
+    <div class="theorem-box">
+      <div class="thm-label">Operations on Generating Functions</div>
+      <div class="thm-text">If G(x) = Σaₙxⁿ and H(x) = Σbₙxⁿ, then:<br>
+        Addition: G+H encodes {aₙ+bₙ}<br>
+        Scaling: c·G encodes {c·aₙ}<br>
+        Shift right (multiply by x): x·G encodes {0,a₀,a₁,...}<br>
+        Shift left (divide): (G−a₀)/x encodes {a₁,a₂,...}<br>
+        Product (convolution): G·H encodes {Σₖ₌₀ⁿ aₖbₙ₋ₖ}<br>
+        Differentiation: G'(x) encodes {(n+1)aₙ₊₁}</div>
+    </div>
+  </section>
+
+  <!-- 5.5 -->
+  <section class="section" id="s55">
+    <div class="section-header">
+      <span class="section-num">§5.5</span>
+      <h3 class="section-title">Applications of Generating Functions in Counting</h3>
+    </div>
+
+    <div class="prose">
+      <p>Generating functions transform counting problems into algebraic manipulations of power series — a powerful bridge between combinatorics and algebra.</p>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — Integer Partitions / Coin Change</div>
+      <div class="def-text" style="color:var(--text)">
+        In how many ways can we make change for n cents using 1¢, 5¢, 10¢, 25¢ coins?<br><br>
+        GF = (1+x+x²+...) × (1+x⁵+x¹⁰+...) × (1+x¹⁰+x²⁰+...) × (1+x²⁵+...)<br>
+        = 1/((1-x)(1-x⁵)(1-x¹⁰)(1-x²⁵))<br><br>
+        The coefficient of xⁿ in this product gives the number of ways to make n cents.
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — Distributing Objects Using Extended Binomial</div>
+      <div class="def-text" style="color:var(--text)">
+        In how many ways can we place n identical balls into k distinct boxes?<br><br>
+        Each box can have 0,1,2,... balls: GF for one box = 1 + x + x² + ... = 1/(1-x)<br>
+        For k boxes: G(x) = 1/(1-x)ᵏ = Σₙ C(n+k-1, k-1)xⁿ<br><br>
+        Answer: coefficient of xⁿ = C(n+k-1, k-1) — the "stars and bars" formula.
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — Counting Permutations with Repetition Restrictions</div>
+      <div class="def-text" style="color:var(--text)">
+        How many ways to arrange letters in "MISSISSIPPI"?<br>
+        Exponential GF approach — for each type of object that appears with multiplicity:<br>
+        M appears 1×: GF = x/1!<br>
+        I appears 4×: GF = Σ_{k=0}^{4} x^k/k!<br>
+        S appears 4×: GF = Σ_{k=0}^{4} x^k/k!<br>
+        P appears 2×: GF = Σ_{k=0}^{2} x^k/k!<br>
+        Coefficient of x¹¹/11! in the product × 11! = 11!/(1!4!4!2!) = 34,650
+      </div>
+    </div>
+  </section>
+
+  <!-- 5.6 -->
+  <section class="section" id="s56">
+    <div class="section-header">
+      <span class="section-num">§5.6</span>
+      <h3 class="section-title">Generating Functions in Solving Recurrence Relations</h3>
+    </div>
+
+    <div class="prose">
+      <p>Generating functions provide a systematic method to solve recurrence relations: encode the recurrence as an equation in G(x), solve for G(x), then extract coefficients using known series.</p>
+    </div>
+
+    <div class="def-box">
+      <div class="def-label">Method: Solving Recurrences via GF</div>
+      <div class="def-text">
+        Step 1: Let G(x) = Σₙ≥₀ aₙxⁿ.<br>
+        Step 2: Multiply the recurrence by xⁿ and sum over all valid n.<br>
+        Step 3: Express sums in terms of G(x) using shift/scale operations.<br>
+        Step 4: Solve the resulting equation for G(x) algebraically.<br>
+        Step 5: Expand G(x) into a power series (partial fractions if needed) to read off aₙ.
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — Solving aₙ = aₙ₋₁ + 2 with a₀ = 3</div>
+      <div class="def-text" style="color:var(--text)">
+        Step 1: G(x) = Σₙ≥₀ aₙxⁿ<br>
+        Step 2: For n≥1: aₙxⁿ = aₙ₋₁xⁿ + 2xⁿ. Sum: Σₙ≥₁ aₙxⁿ = Σₙ≥₁ aₙ₋₁xⁿ + 2Σₙ≥₁ xⁿ<br>
+        Step 3: G(x) − a₀ = x·G(x) + 2x/(1-x)<br>
+        Step 4: G(x)(1−x) = 3 + 2x/(1−x) → G(x) = 3/(1−x) + 2x/(1−x)²<br>
+        Step 5: Expand: 3·Σxⁿ + 2x·Σ(n+1)xⁿ = Σ(3 + 2n)xⁿ<br>
+        <strong>Answer: aₙ = 2n + 3</strong> — verified: a₀=3 ✓, a₁=5=3+2 ✓, a₂=7=5+2 ✓
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-label">Example — Fibonacci via Generating Functions</div>
+      <div class="def-text" style="color:var(--text)">
+        F(n) = F(n−1) + F(n−2), F(0)=0, F(1)=1<br><br>
+        G(x) = Σ Fₙxⁿ. The recurrence gives:<br>
+        G(x) − x = x·G(x) + x²·G(x)<br>
+        G(x)(1 − x − x²) = x<br>
+        G(x) = x / (1 − x − x²)<br><br>
+        Factor: 1−x−x² = −(x−r₁)(x−r₂) where r₁,r₂ are roots of 1−x−x²=0.<br>
+        Partial fractions → recover Binet's formula for coefficients. □
+      </div>
+    </div>
+
+    <div class="theorem-box">
+      <div class="thm-label">Why This Works — The Transfer Matrix Principle</div>
+      <div class="thm-text">For any linear recurrence with constant coefficients, the denominator of the GF (as a rational function) is exactly the characteristic polynomial of the recurrence, evaluated at x⁻¹ and normalized. Partial fraction decomposition then recovers the closed form — each partial fraction corresponds to one root of the characteristic equation.<br><br>
+      This unifies the characteristic equation method and the generating function method — they are two faces of the same algebraic structure.</div>
+    </div>
+
+  </section>
+
+</article>
+
+<!-- Footer -->
+<div style="padding:48px 64px;border-top:1px solid var(--border);text-align:center">
+  <p style="font-family:var(--mono);font-size:12px;color:var(--text3)">Discrete Mathematics & Its Applications — Rosen, 7th Ed. · Complete Course Notes</p>
+  <p style="font-size:13px;color:var(--text3);margin-top:8px">All five chapters complete · Logic · Proofs · Set Theory · Abstract Algebra · Advanced Counting</p>
+</div>
+
+</main>
+
+<script>
+const prog = document.getElementById('prog');
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  prog.style.width = Math.min(pct, 100) + '%';
+});
+
+const topics = document.querySelectorAll('.nav-topic');
+const sections = document.querySelectorAll('[id^="s"]');
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      topics.forEach(t => t.classList.remove('active'));
+      const a = document.querySelector(`.nav-topic[href="#${e.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
